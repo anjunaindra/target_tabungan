@@ -153,112 +153,118 @@ class _StatistikViewState extends State<StatistikView> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                Container(
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: AppColors.card,
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: AppColors.borderSoft),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Progres Keseluruhan',
-                              style: AppTheme.jakarta(
-                                color: AppColors.darkGreen,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
+                if (_filterIndex == 0) ...[
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: AppColors.card,
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(color: AppColors.borderSoft),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Progres Keseluruhan',
+                                style: AppTheme.jakarta(
+                                  color: AppColors.darkGreen,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 15,
+                                ),
                               ),
                             ),
-                          ),
-                          const _ChartDotLabel(
-                            color: AppColors.mossDark,
-                            label: 'Tercapai',
-                          ),
-                          const SizedBox(width: 10),
-                          const _ChartDotLabel(
-                            color: AppColors.primaryLight,
-                            label: 'Aktif',
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          DonutChart(
-                            size: 88,
-                            strokeWidth: 10,
-                            segments: donutSegments,
-                            centerTitle:
-                                AppFormatters.formatPersentase(persentaseTotal),
-                            centerSubtitle: 'Total',
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    AppFormatters.formatRupiah(totalTerkumpul),
-                                    style: AppTheme.jakarta(
-                                      color: AppColors.darkGreen,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 22,
-                                      letterSpacing: -0.5,
-                                      tabular: true,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  'dari ${AppFormatters.formatRupiah(totalNominalTarget)}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTheme.jakarta(
-                                    color: AppColors.textMuted,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                    tabular: true,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.sageSurface,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    '$jumlahTercapai/${targets.length} tercapai • ${semuaSetoran.length} setoran',
-                                    style: AppTheme.jakarta(
-                                      color: AppColors.mossDark,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 11.5,
-                                      tabular: true,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            const _ChartDotLabel(
+                              color: AppColors.mossDark,
+                              label: 'Tercapai',
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                            const SizedBox(width: 10),
+                            const _ChartDotLabel(
+                              color: AppColors.primaryLight,
+                              label: 'Aktif',
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            DonutChart(
+                              size: 88,
+                              strokeWidth: 10,
+                              segments: donutSegments,
+                              centerTitle: AppFormatters.formatPersentase(
+                                persentaseTotal,
+                              ),
+                              centerSubtitle: 'Total',
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      AppFormatters.formatRupiah(
+                                        totalTerkumpul,
+                                      ),
+                                      style: AppTheme.jakarta(
+                                        color: AppColors.darkGreen,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 22,
+                                        letterSpacing: -0.5,
+                                        tabular: true,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    'dari ${AppFormatters.formatRupiah(totalNominalTarget)}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTheme.jakarta(
+                                      color: AppColors.textMuted,
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 12,
+                                      tabular: true,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.sageSurface,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      '$jumlahTercapai/${targets.length} tercapai • ${semuaSetoran.length} setoran',
+                                      style: AppTheme.jakarta(
+                                        color: AppColors.mossDark,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 11.5,
+                                        tabular: true,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 18),
+                  const SizedBox(height: 18),
+                ] else
+                  const SizedBox(height: 16),
                 Text(
                   'Progres per Target',
                   style: AppTheme.jakarta(

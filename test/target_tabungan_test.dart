@@ -138,6 +138,16 @@ void main() {
         expect(find.text('Progres Keseluruhan'), findsOneWidget);
         expect(find.text('Progres per Target'), findsOneWidget);
 
+        // Pastikan Progres Keseluruhan tersembunyi di filter Aktif & Tercapai
+        await tester.tap(find.text('Aktif').first);
+        await tester.pumpAndSettle();
+        expect(find.text('Progres Keseluruhan'), findsNothing);
+
+        await tester.tap(find.text('Tercapai').first);
+        await tester.pumpAndSettle();
+        expect(find.text('Progres Keseluruhan'), findsNothing);
+        expect(find.text('Dana Darurat'), findsOneWidget);
+
         // Buka tab Riwayat lewat navigasi bawah
         await tester.tap(find.text('Riwayat'));
         await tester.pumpAndSettle();
